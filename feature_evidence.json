@@ -1,0 +1,43 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-fix-the-timelinesection-component-frontend-src-components-timelinesection-tsx-so-that-the-our-story-section-renders-correctly-on-the-main-page-ensure-timeline-events-are-loaded-from-the-backend-localstorage-via-the-existing-query-hooks-that-fallback-default-events-are-used-when-no-backend-data-is-available-and-that-the-section-is-visible-and-fully-displayed-without-being-hidden-or-conditionally-blocked",
+      "featureTitle": "Fix the TimelineSection component (frontend/src/components/TimelineSection.tsx) so that the 'Our Story' section renders correctly on the main page. Ensure timeline events are loaded from the backend/localStorage via the existing query hooks, that fallback default events are used when no backend data is available, and that the section is visible and fully displayed without being hidden or conditionally blocked.",
+      "files": [
+        "frontend/src/components/TimelineSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-the-reasonssection-flip-cards-frontend-src-components-reasonssection-tsx-to-work-as-proper-css-flip-cards-with-toggle-behavior-on-desktop-cards-flip-on-hover-on-mobile-touch-devices-tapping-a-card-flips-it-and-it-stays-flipped-until-tapped-again-toggle-use-css-3d-transform-with-perspective-and-rotatey-for-the-flip-animation-each-card-must-have-a-front-face-heart-icon-number-and-a-back-face-reason-text-and-the-flip-state-on-mobile-must-be-managed-per-card-via-react-state",
+      "featureTitle": "Fix the ReasonsSection flip cards (frontend/src/components/ReasonsSection.tsx) to work as proper CSS flip cards with toggle behavior: on desktop, cards flip on hover; on mobile/touch devices, tapping a card flips it and it stays flipped until tapped again (toggle). Use CSS 3D transform with perspective and rotateY for the flip animation. Each card must have a front face (heart icon + number) and a back face (reason text), and the flip state on mobile must be managed per-card via React state.",
+      "files": [
+        "frontend/src/components/ReasonsSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

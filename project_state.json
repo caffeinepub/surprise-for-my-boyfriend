@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Romantic surprise website for a boyfriend featuring a public-facing multi-section page (hero with animated envelope, photo gallery, love letter, flip cards, timeline, music player) and a password-protected admin panel (/#/admin, hash-based routing) for editing all content. Built as a single HTML file with localStorage persistence, pastel aesthetic, Google Fonts, and confetti/animation effects. User-uploaded photos replace placeholder images in the gallery.",
+  "architectural_notes": [
+    "Single HTML file with embedded CSS and JS; uses localStorage for all admin edits",
+    "Uses CDN dependencies: confetti.js, Font Awesome, Google Fonts (Pacifico + Nunito)",
+    "Placeholder images from picsum.photos with seed-based URLs",
+    "Admin panel uses hash-based routing (/#/admin) instead of /admin for IC deployment compatibility",
+    "User-uploaded gallery photos are stored as base64 data (from file picker) in localStorage/backend"
+  ],
+  "known_issues": [
+    "/admin route does not work on IC deployment; must use hash routing (/#/admin)",
+    "Gallery photos show as blank/broken images on the deployed site",
+    "Our Story timeline section not rendering/displaying",
+    "Flip cards (Reasons I Love You) tap-to-reveal not working on mobile"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-react-frontend-with-a-soft-pastel-visual-theme-blush-pink-lavender-soft-rose-cream-and-gold-accents-use-google-fonts-pacifico-for-headings-and-nunito-for-body-text-add-continuously-floating-animated-hearts-sparkles-and-twinkling-stars-as-background-decorative-elements-using-css-keyframe-animations-apply-smooth-transitions-globally-and-ensure-full-responsiveness-for-mobile-and-desktop-set-the-page-title-to-a-little-surprise-for-you",
+      "title": "Implement a React frontend with a soft pastel visual theme: blush pink, lavender, soft rose, cream, and gold accents. Use Google Fonts 'Pacifico' for headings and 'Nunito' for body text. Add continuously floating animated hearts, sparkles, and twinkling stars as background decorative elements using CSS keyframe animations. Apply smooth transitions globally and ensure full responsiveness for mobile and desktop. Set the page title to 'A Little Surprise For You 💕'.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-hero-section-at-the-top-of-the-page-with-a-large-animated-romantic-greeting-hey-you-using-animated-text-entrance-effects-a-confetti-sparkle-burst-effect-on-page-load-use-canvas-confetti-via-cdn-a-cute-animated-envelope-svg-illustration-that-when-clicked-opens-with-a-css-animation-to-reveal-a-love-message-inside-and-floating-heart-elements-in-the-foreground",
+      "title": "Create a Hero Section at the top of the page with: a large animated romantic greeting ('Hey You 💕') using animated text entrance effects; a confetti/sparkle burst effect on page load (use canvas-confetti via CDN); a cute animated envelope SVG/illustration that, when clicked, opens with a CSS animation to reveal a love message inside; and floating heart elements in the foreground.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-our-memories-photo-gallery-section-with-at-least-6-photos-using-picsum-photos-seeded-urls-e-g-https-picsum-photos-seed-couple1-400-300-https-picsum-photos-seed-love2-400-300-https-picsum-photos-seed-romance3-400-300-etc-each-photo-card-displays-a-caption-below-it-on-hover-show-a-semi-transparent-heart-overlay-on-the-photo-clicking-a-photo-opens-a-lightbox-modal-showing-the-full-image-and-its-caption-photo-captions-must-be-read-from-the-app-s-persistent-state-localstorage-via-react-state-so-they-can-be-edited-via-the-admin-panel",
+      "title": "Create an 'Our Memories 📸' photo gallery section with at least 6 photos using picsum.photos seeded URLs (e.g., https://picsum.photos/seed/couple1/400/300, https://picsum.photos/seed/love2/400/300, https://picsum.photos/seed/romance3/400/300, etc.). Each photo card displays a caption below it. On hover, show a semi-transparent heart overlay on the photo. Clicking a photo opens a lightbox/modal showing the full image and its caption. Photo captions must be read from the app's persistent state (localStorage via React state) so they can be edited via the admin panel.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-love-letter-section-styled-to-look-like-physical-stationery-paper-use-a-cream-parchment-background-decorative-border-lined-or-textured-appearance-and-a-wax-seal-svg-emoji-decoration-e-g-or-a-styled-circle-the-letter-text-should-be-displayed-in-an-elegant-cursive-friendly-font-scrollable-if-long-the-letter-content-must-be-read-from-persistent-state-localstorage-so-it-can-be-edited-via-the-admin-panel",
+      "title": "Create a 'Love Letter' section styled to look like physical stationery paper — use a cream/parchment background, decorative border, lined or textured appearance, and a wax seal SVG/emoji decoration (e.g., 🔴 or a styled circle). The letter text should be displayed in an elegant cursive-friendly font, scrollable if long. The letter content must be read from persistent state (localStorage) so it can be edited via the admin panel.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-reasons-i-love-you-section-with-at-least-6-flip-cards-each-card-shows-a-cute-front-face-e-g-a-heart-icon-and-a-number-like-01-and-flips-on-hover-desktop-or-click-mobile-to-reveal-a-reason-on-the-back-card-front-and-back-text-must-be-read-from-persistent-state-localstorage-so-they-can-be-added-edited-deleted-via-the-admin-panel-apply-pulse-glow-effects-to-the-cards",
+      "title": "Create a 'Reasons I Love You' section with at least 6 flip cards. Each card shows a cute front face (e.g., a heart icon and a number like '01') and flips on hover (desktop) or click (mobile) to reveal a reason on the back. Card front and back text must be read from persistent state (localStorage) so they can be added/edited/deleted via the admin panel. Apply pulse/glow effects to the cards.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-our-story-vertical-timeline-section-each-timeline-item-includes-a-date-title-description-and-a-cute-icon-heart-star-etc-items-alternate-or-are-center-aligned-on-the-vertical-line-timeline-items-must-be-read-from-persistent-state-localstorage-so-they-can-be-added-edited-deleted-via-the-admin-panel",
+      "title": "Create an 'Our Story' vertical timeline section. Each timeline item includes a date, title, description, and a cute icon (heart ❤️, star ⭐, etc.). Items alternate or are center-aligned on the vertical line. Timeline items must be read from persistent state (localStorage) so they can be added/edited/deleted via the admin panel.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-floating-music-note-button-fixed-position-bottom-right-corner-that-when-clicked-shows-a-cute-tooltip-popup-with-an-our-song-dedication-message-the-message-content-should-be-editable-from-the-admin-panel-via-persistent-state",
+      "title": "Add a floating music note button (fixed position, bottom-right corner) that, when clicked, shows a cute tooltip/popup with an 'Our Song 🎵' dedication message. The message content should be editable from the admin panel via persistent state.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-site-footer-with-the-text-made-with-just-for-you-and-a-row-of-floating-animated-heart-decorations",
+      "title": "Add a site footer with the text 'Made with 💕 just for you' and a row of floating/animated heart decorations.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-special-popup-modal-that-appears-automatically-when-the-main-page-loads-displaying-a-custom-message-stored-in-persistent-state-localstorage-the-popup-should-be-styled-with-the-pastel-romantic-theme-and-include-a-close-button-the-popup-message-is-editable-via-the-admin-panel",
+      "title": "Implement a special popup/modal that appears automatically when the main page loads, displaying a custom message stored in persistent state (localStorage). The popup should be styled with the pastel romantic theme and include a close button. The popup message is editable via the admin panel.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-password-protected-admin-panel-at-the-route-admin-show-a-cute-pastel-themed-login-page-with-a-password-input-the-correct-password-is-mylove2024-on-successful-login-show-the-admin-dashboard-styled-to-match-the-main-site-aesthetic-use-react-router-for-routing-admin-session-state-is-held-in-component-session-state-not-persisted",
+      "title": "Create a password-protected Admin Panel at the route '/admin'. Show a cute pastel-themed login page with a password input. The correct password is 'mylove2024'. On successful login, show the admin dashboard styled to match the main site aesthetic. Use React Router for routing. Admin session state is held in component/session state (not persisted).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-admin-panel-dashboard-with-the-following-editable-sections-all-persisting-changes-to-localstorage-1-hero-message-edit-the-main-greeting-text-and-subtitle-2-love-letter-full-textarea-to-edit-the-letter-content-3-photo-captions-edit-the-caption-for-each-of-the-6-gallery-photos-4-reasons-i-love-you-add-edit-and-delete-reason-cards-front-label-back-reason-text-5-timeline-events-add-edit-and-delete-timeline-items-date-title-description-icon-6-custom-popup-message-edit-the-special-load-popup-message-7-our-song-message-edit-the-music-dedication-text-each-section-has-save-and-reset-to-default-buttons-include-a-live-preview-link-to-the-main-site",
+      "title": "Build the Admin Panel dashboard with the following editable sections, all persisting changes to localStorage: (1) Hero Message — edit the main greeting text and subtitle; (2) Love Letter — full textarea to edit the letter content; (3) Photo Captions — edit the caption for each of the 6 gallery photos; (4) Reasons I Love You — add, edit, and delete reason cards (front label + back reason text); (5) Timeline Events — add, edit, and delete timeline items (date + title + description + icon); (6) Custom Popup Message — edit the special load popup message; (7) Our Song message — edit the music dedication text. Each section has Save and Reset-to-default buttons. Include a 'Live Preview' link to the main site.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-admin-panel-routing-so-that-it-works-on-internet-computer-deployment-by-switching-from-tanstack-router-path-based-routing-admin-to-hash-based-routing-admin-update-app-tsx-to-use-a-hash-router-so-navigating-to-admin-loads-the-adminpage-component-correctly",
+      "title": "Fix the admin panel routing so that it works on Internet Computer deployment by switching from TanStack Router path-based routing (/admin) to hash-based routing (/#/admin). Update App.tsx to use a hash router so navigating to /#/admin loads the AdminPage component correctly.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-existing-placeholder-picsum-photos-gallery-images-with-the-two-user-uploaded-photos-a-couple-selfie-image-8-png-and-a-person-with-tablet-photo-image-7-png-save-these-as-static-assets-in-frontend-public-assets-generated-and-update-the-photogallery-component-and-backend-default-photo-entries-to-use-these-local-asset-paths-instead-of-external-picsum-urls-repeat-the-two-photos-across-the-6-gallery-slots-e-g-use-each-photo-3-times-or-fill-remaining-slots-with-the-available-photos",
+      "title": "Replace the existing placeholder picsum.photos gallery images with the two user-uploaded photos: a couple selfie (image-8.png) and a person-with-tablet photo (image-7.png). Save these as static assets in frontend/public/assets/generated/ and update the PhotoGallery component (and backend default photo entries) to use these local asset paths instead of external picsum URLs. Repeat the two photos across the 6 gallery slots (e.g., use each photo 3 times or fill remaining slots with the available photos).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-admin-panel-s-photo-captions-gallery-editor-photocaptionseditor-tsx-add-a-file-picker-input-accepting-image-jpeg-image-png-image-gif-image-webp-for-each-of-the-6-photo-slots-when-a-user-selects-a-file-read-it-as-a-base64-data-url-and-store-it-as-the-photo-s-src-in-persistent-state-backend-actor-and-or-localstorage-display-a-thumbnail-preview-of-the-selected-current-image-next-to-each-caption-input-the-file-picker-should-clearly-label-accepted-formats-including-jpeg",
+      "title": "In the admin panel's Photo Captions/Gallery editor (PhotoCaptionsEditor.tsx), add a file picker input (accepting image/jpeg, image/png, image/gif, image/webp) for each of the 6 photo slots. When a user selects a file, read it as a base64 data URL and store it as the photo's src in persistent state (backend actor and/or localStorage). Display a thumbnail preview of the selected/current image next to each caption input. The file picker should clearly label accepted formats including JPEG.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-photo-gallery-photogallery-tsx-so-that-photos-stored-as-base64-data-urls-are-rendered-correctly-as-img-src-values-ensure-the-gallery-does-not-show-blank-broken-images-regardless-of-whether-the-src-is-a-local-asset-path-e-g-assets-generated-image-7-png-or-a-base64-data-url-also-verify-that-the-backend-default-photo-entries-point-to-valid-asset-paths-that-exist-in-frontend-public-assets-generated",
+      "title": "Fix the photo gallery (PhotoGallery.tsx) so that photos stored as base64 data URLs are rendered correctly as <img> src values. Ensure the gallery does not show blank/broken images regardless of whether the src is a local asset path (e.g. /assets/generated/image-7.png) or a base64 data URL. Also verify that the backend default photo entries point to valid asset paths that exist in frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-music-upload-section-to-the-admin-panel-dashboard-admindashboard-tsx-with-two-sub-areas-1-main-background-song-an-mp3-file-picker-accepting-audio-mpeg-audio-mp3-that-reads-the-selected-file-as-a-base64-data-url-and-saves-it-to-persistent-state-backend-localstorage-fallback-display-the-current-uploaded-filename-and-a-remove-clear-button-2-per-photo-songs-for-each-of-the-6-photo-slots-show-the-photo-thumbnail-its-caption-label-and-an-mp3-file-picker-to-assign-a-song-to-that-photo-display-the-current-song-filename-if-one-is-set-with-a-remove-clear-button-each-sub-area-has-a-save-button-that-persists-changes",
+      "title": "Add a new 'Music Upload' section to the Admin Panel dashboard (AdminDashboard.tsx) with two sub-areas: (1) Main Background Song — an MP3 file picker (accepting audio/mpeg, audio/mp3) that reads the selected file as a base64 data URL and saves it to persistent state (backend + localStorage fallback); display the current uploaded filename and a remove/clear button. (2) Per-Photo Songs — for each of the 6 photo slots, show the photo thumbnail, its caption label, and an MP3 file picker to assign a song to that photo; display the current song filename if one is set, with a remove/clear button. Each sub-area has a Save button that persists changes.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-floating-musicbutton-component-musicbutton-tsx-so-that-clicking-it-starts-or-stops-playback-of-the-main-background-song-stored-in-persistent-state-if-a-main-background-song-base64-data-url-is-stored-create-an-html-audio-element-from-it-and-toggle-play-pause-on-each-click-the-button-icon-should-visually-indicate-playing-vs-stopped-state-e-g-animated-musical-note-when-playing-static-when-stopped-if-no-song-has-been-uploaded-the-button-falls-back-to-showing-the-existing-song-dedication-text-popup",
+      "title": "Update the floating MusicButton component (MusicButton.tsx) so that clicking it starts or stops playback of the main background song stored in persistent state. If a main background song (base64 data URL) is stored, create an HTML Audio element from it and toggle play/pause on each click. The button icon should visually indicate playing vs. stopped state (e.g., animated musical note when playing, static when stopped). If no song has been uploaded, the button falls back to showing the existing song dedication text popup.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-photolightbox-component-photolightbox-tsx-so-that-when-a-photo-is-opened-in-the-lightbox-if-that-photo-has-an-assigned-song-base64-data-url-in-persistent-state-the-song-automatically-starts-playing-the-song-should-stop-when-the-lightbox-is-closed-if-no-song-is-assigned-to-that-photo-no-audio-plays",
+      "title": "Update the PhotoLightbox component (PhotoLightbox.tsx) so that when a photo is opened in the lightbox, if that photo has an assigned song (base64 data URL) in persistent state, the song automatically starts playing. The song should stop when the lightbox is closed. If no song is assigned to that photo, no audio plays.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-usequeries-hook-or-extend-the-existing-one-in-usequeries-ts-to-support-reading-and-writing-main-background-song-and-per-photo-song-data-from-localstorage-as-the-primary-store-with-backend-sync-where-possible-expose-usegetmainsong-usesetmainsong-usegetphotosongs-returns-array-of-6-optional-song-base64-strings-and-usesetphotosong-index-base64",
+      "title": "Add a useQueries hook (or extend the existing one in useQueries.ts) to support reading and writing main background song and per-photo song data from localStorage (as the primary store, with backend sync where possible). Expose: useGetMainSong(), useSetMainSong(), useGetPhotoSongs() (returns array of 6 optional song base64 strings), and useSetPhotoSong(index, base64).",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-timelinesection-component-frontend-src-components-timelinesection-tsx-so-that-the-our-story-section-renders-correctly-on-the-main-page-ensure-timeline-events-are-loaded-from-the-backend-localstorage-via-the-existing-query-hooks-that-fallback-default-events-are-used-when-no-backend-data-is-available-and-that-the-section-is-visible-and-fully-displayed-without-being-hidden-or-conditionally-blocked",
+      "title": "Fix the TimelineSection component (frontend/src/components/TimelineSection.tsx) so that the 'Our Story' section renders correctly on the main page. Ensure timeline events are loaded from the backend/localStorage via the existing query hooks, that fallback default events are used when no backend data is available, and that the section is visible and fully displayed without being hidden or conditionally blocked.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-reasonssection-flip-cards-frontend-src-components-reasonssection-tsx-to-work-as-proper-css-flip-cards-with-toggle-behavior-on-desktop-cards-flip-on-hover-on-mobile-touch-devices-tapping-a-card-flips-it-and-it-stays-flipped-until-tapped-again-toggle-use-css-3d-transform-with-perspective-and-rotatey-for-the-flip-animation-each-card-must-have-a-front-face-heart-icon-number-and-a-back-face-reason-text-and-the-flip-state-on-mobile-must-be-managed-per-card-via-react-state",
+      "title": "Fix the ReasonsSection flip cards (frontend/src/components/ReasonsSection.tsx) to work as proper CSS flip cards with toggle behavior: on desktop, cards flip on hover; on mobile/touch devices, tapping a card flips it and it stays flipped until tapped again (toggle). Use CSS 3D transform with perspective and rotateY for the flip animation. Each card must have a front face (heart icon + number) and a back face (reason text), and the flip state on mobile must be managed per-card via React state.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-12",
+      "summary": "Store all editable content (hero message, love letter, photo captions, reason cards, timeline events, popup message, song dedication) in a Motoko backend actor with stable variables so data persists across canister upgrades. Expose query and update methods for reading and writing each content type. The frontend should call these backend methods instead of relying solely on localStorage.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Replace placeholder picsum.photos gallery images with user-uploaded photos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Switch admin panel routing from /admin to hash-based routing (/#/admin) so it works correctly on Internet Computer deployment",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add file picker (supporting JPEG and other formats) in the admin panel photo section so users can upload photos from their device; store as base64 in persistent state",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Fix blank/broken gallery photos not displaying correctly",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add MP3 upload support in admin panel: one main background song (plays when floating music button is clicked) and per-photo MP3s (auto-play when photo lightbox is opened). Store audio as base64 in persistent state.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Extend the backend Motoko actor to store audio data: add a stable variable for a main background song (stored as base64 text) and a per-photo song field on each photo entry (also base64 text). Expose update methods to set/clear the main background song and to set/clear the song for a specific photo by index. Expose query methods to retrieve the main background song and all photo entries (including their song data).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Fix Our Story timeline section not rendering/displaying on the page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Fix flip cards (Tap to Reveal / Reasons I Love You) to work as proper flip cards: toggle on tap on mobile (stay flipped until tapped again), flip on hover on desktop",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "A Little Surprise For You",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

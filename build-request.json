@@ -1,0 +1,64 @@
+{
+  "kind": "build_request",
+  "title": "Fix Our Story timeline rendering and flip cards toggle behavior",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-22",
+      "text": "Fix the TimelineSection component (frontend/src/components/TimelineSection.tsx) so that the 'Our Story' section renders correctly on the main page. Ensure timeline events are loaded from the backend/localStorage via the existing query hooks, that fallback default events are used when no backend data is available, and that the section is visible and fully displayed without being hidden or conditionally blocked.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "the our story isnt showing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The 'Our Story' section is visible on the main page when loaded",
+        "Timeline events from the backend or default fallback data are displayed",
+        "Each timeline item shows its date, title, description, and icon",
+        "The alternating left/right card layout renders correctly on desktop",
+        "The section renders correctly on mobile"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Fix the ReasonsSection flip cards (frontend/src/components/ReasonsSection.tsx) to work as proper CSS flip cards with toggle behavior: on desktop, cards flip on hover; on mobile/touch devices, tapping a card flips it and it stays flipped until tapped again (toggle). Use CSS 3D transform with perspective and rotateY for the flip animation. Each card must have a front face (heart icon + number) and a back face (reason text), and the flip state on mobile must be managed per-card via React state.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "tap to reveal isnt working make that work like flipcards",
+          "toggle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each reason card flips using a CSS 3D rotateY animation when activated",
+        "On desktop, hovering a card flips it to reveal the reason on the back",
+        "On mobile/touch, tapping a card flips it and it stays flipped until tapped again",
+        "Tapping a flipped card on mobile flips it back to the front face",
+        "Each card's flip state is independent (flipping one card does not affect others)",
+        "Front face shows the heart icon and number (e.g., '01')",
+        "Back face shows the reason text",
+        "Pulse/glow effects are preserved on the cards"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
+    "Do not change the backend data model or Motoko actor"
+  ],
+  "nonGoals": [
+    "Adding new admin panel features",
+    "Changing the visual theme or color palette",
+    "Modifying any other sections (hero, gallery, love letter, footer, music)"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

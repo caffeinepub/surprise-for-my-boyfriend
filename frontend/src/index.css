@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: oklch(0.99 0.005 15);
+    --foreground: oklch(0.2 0.04 340);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.04 340);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.04 340);
+    --primary: oklch(0.65 0.18 10);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.92 0.04 290);
+    --secondary-foreground: oklch(0.35 0.06 290);
+    --muted: oklch(0.95 0.02 15);
+    --muted-foreground: oklch(0.55 0.04 340);
+    --accent: oklch(0.88 0.09 10);
+    --accent-foreground: oklch(0.35 0.08 10);
+    --destructive: oklch(0.6 0.2 25);
+    --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.9 0.03 15);
+    --input: oklch(0.9 0.03 15);
+    --ring: oklch(0.72 0.12 10);
+    --radius: 0.75rem;
+    --success: oklch(0.65 0.15 145);
+    --warning: oklch(0.75 0.15 70);
+  }
+
+  .dark {
+    --background: oklch(0.15 0.02 340);
+    --foreground: oklch(0.95 0.01 15);
+    --card: oklch(0.2 0.02 340);
+    --card-foreground: oklch(0.95 0.01 15);
+    --popover: oklch(0.2 0.02 340);
+    --popover-foreground: oklch(0.95 0.01 15);
+    --primary: oklch(0.72 0.18 10);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.3 0.04 290);
+    --secondary-foreground: oklch(0.85 0.04 290);
+    --muted: oklch(0.25 0.02 340);
+    --muted-foreground: oklch(0.65 0.04 340);
+    --accent: oklch(0.35 0.08 10);
+    --accent-foreground: oklch(0.9 0.05 10);
+    --destructive: oklch(0.55 0.2 25);
+    --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.3 0.03 340);
+    --input: oklch(0.3 0.03 340);
+    --ring: oklch(0.72 0.12 10);
+    --success: oklch(0.6 0.15 145);
+    --warning: oklch(0.7 0.15 70);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+/* ===== Custom Animations ===== */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes music-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes music-bar {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 4px 16px oklch(0.72 0.12 10 / 0.3); }
+  50% { box-shadow: 0 4px 28px oklch(0.72 0.12 10 / 0.55); }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-music-bounce {
+  animation: music-bounce 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* ===== Photo card hover overlay ===== */
+.photo-card .photo-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-card:hover .photo-overlay {
+  opacity: 1;
+}
+
+/* ===== Scrollbar styling ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.95 0.01 15);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.78 0.1 10);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.65 0.14 10);
+}
+
+/* ===== Timeline ===== */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    oklch(0.88 0.09 10 / 0) 0%,
+    oklch(0.78 0.12 10 / 0.6) 15%,
+    oklch(0.78 0.12 10 / 0.6) 85%,
+    oklch(0.88 0.09 10 / 0) 100%
+  );
+}
+
+/* On mobile, move the line to the left */
+@media (max-width: 767px) {
+  .timeline-line {
+    left: 24px;
+    transform: none;
+  }
+}
+
+/* ===== Flip Cards ===== */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Desktop: flip on hover */
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Mobile/touch: flip on toggled class */
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}

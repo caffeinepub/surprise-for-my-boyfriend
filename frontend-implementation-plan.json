@@ -1,0 +1,46 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix Our Story timeline rendering and flip cards toggle behavior",
+  "requirements": [
+    {
+      "id": "REQ-22",
+      "summary": "Fix TimelineSection to render the 'Our Story' section correctly on the main page with backend data or fallback events",
+      "acceptanceCriteria": [
+        "The 'Our Story' section is visible on the main page when loaded",
+        "Timeline events from the backend or default fallback data are displayed",
+        "Each timeline item shows its date, title, description, and icon",
+        "The alternating left/right card layout renders correctly on desktop",
+        "The section renders correctly on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TimelineSection.tsx",
+          "operation": "modify",
+          "description": "Fix the TimelineSection component to ensure it renders correctly. Remove any conditional logic that might be hiding the section. Ensure the useTimeline query hook is called correctly and that timeline events from the backend (via getTimeline) are properly loaded. If the query returns no data or is loading, display the hardcoded fallback default timeline events so the section is always visible. Verify that each timeline event renders with its date, description, and icon in the alternating left/right card layout for desktop and stacked layout for mobile. Ensure the section wrapper and container are not conditionally hidden by any flags or state checks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Fix ReasonsSection flip cards to work as proper CSS 3D flip cards with hover on desktop and toggle behavior on mobile",
+      "acceptanceCriteria": [
+        "Each reason card flips using a CSS 3D rotateY animation when activated",
+        "On desktop, hovering a card flips it to reveal the reason on the back",
+        "On mobile/touch, tapping a card flips it and it stays flipped until tapped again",
+        "Tapping a flipped card on mobile flips it back to the front face",
+        "Each card's flip state is independent (flipping one card does not affect others)",
+        "Front face shows the heart icon and number (e.g., '01')",
+        "Back face shows the reason text",
+        "Pulse/glow effects are preserved on the cards"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ReasonsSection.tsx",
+          "operation": "modify",
+          "description": "Refactor the reason cards to implement proper CSS 3D flip card behavior. Add React state to track each card's flipped state independently (use an array or map keyed by card index). Structure each card with a flip-card container using CSS perspective, an inner flip-card element with transition and transform-style preserve-3d, and separate front and back face divs each with backface-visibility hidden. The front face should display the heart icon and number (e.g., '01'), and the back face should display the reason text. Apply rotateY(180deg) transform to flip the inner element when the card is in flipped state. On desktop, use CSS :hover to trigger the flip (no state change needed for hover). On mobile/touch devices, use onClick to toggle the flipped state for that specific card in the React state array. Preserve the existing pulse and glow effects on the cards. Ensure the flip animation is smooth and that each card flips independently without affecting others."
+        }
+      ]
+    }
+  ]
+}

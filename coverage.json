@@ -1,0 +1,50 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T17:54:57.032Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-22",
+        "summary": "Fix the TimelineSection component (frontend/src/components/TimelineSection.tsx) so that the 'Our Story' section renders correctly on the main page. Ensure timeline events are loaded from the backend/localStorage via the existing query hooks, that fallback default events are used when no backend data is available, and that the section is visible and fully displayed without being hidden or conditionally blocked.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/TimelineSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/TimelineSection.tsx"
+        ]
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Fix the ReasonsSection flip cards (frontend/src/components/ReasonsSection.tsx) to work as proper CSS flip cards with toggle behavior: on desktop, cards flip on hover; on mobile/touch devices, tapping a card flips it and it stays flipped until tapped again (toggle). Use CSS 3D transform with perspective and rotateY for the flip animation. Each card must have a front face (heart icon + number) and a back face (reason text), and the flip state on mobile must be managed per-card via React state.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ReasonsSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ReasonsSection.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/ReasonsSection.tsx",
+    "frontend/src/components/TimelineSection.tsx",
+    "frontend/src/index.css",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
